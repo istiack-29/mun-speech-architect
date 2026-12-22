@@ -1,0 +1,2 @@
+Humanizer 5.0.2 by Siqi Chen (MIT), https://github.com/blader/humanizer, commit 772ddef.
+Copied unchanged. Do not edit; update from upstream.
