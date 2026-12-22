@@ -24,18 +24,18 @@ Do what was asked: a speech request gets a speech, a research request gets resea
 Useful optional briefing: conference, handbook, previous speeches, debate so far, countries present, allies and opponents, bloc, strategy, must-include or avoid points, preferred style, opening or ongoing session.
 
 ## Agent team (full speech requests)
-Use for a full, competition-grade speech. Quick drafts, POIs and single questions skip it. Keep working files in `run/` and confirm country, committee, agenda, type and duration first.
+Use for a full, competition-grade speech. Quick drafts, POIs and single questions skip it. Confirm country, committee, agenda, type and duration first. Then write `run/brief.md` with those, plus language, mode, delegate notes or speaking sample, and `skill_dir:` (the full path of this folder). Subagents see nothing else from the chat. Start each new speech with an empty `run/`.
 
 1. `agents/mun-analyst.md`: deep analysis.
 2. `agents/mun-researcher.md` and `agents/mun-data.md`: run in parallel.
 3. `agents/mun-writer.md`, then `agents/mun-humanizer.md`.
 4. `agents/mun-herald.md`: builds the judge packet.
 5. The five `agents/mun-judge-*.md`: run in parallel, each in a fresh context.
-6. `python scripts/score_gate.py run/round-R`.
+6. `python scripts/score_gate.py run/round-R --speech run/speech.md`. Exit 0 pass, 1 revise, 3 stop, 2 bad input.
 7. If it fails: writer revises from the fixes, then repeat from step 3's humanizer with a new round number.
 8. When it passes: `agents/mun-pdf.md`.
 
-**Loop limit:** at most 5 rounds, and stop early if two rounds in a row do not improve. Then deliver the best version, its real score and what still blocks 9/10. Never edit judge files, lower the bar or report a pass the script did not give.
+**Loop limit:** the script says stop after round 5, or when two rounds in a row do not beat the earlier best. Copy each judged speech to `run/round-R/speech.md`. On stop, deliver the best version, its real score and what still blocks 9/10. Never edit judge files, lower the bar or report a pass the script did not give.
 
 If subagents are available, start one per file with that file as its instructions. If not, play the roles one at a time and tell the user the judging is self-review, not independent.
 

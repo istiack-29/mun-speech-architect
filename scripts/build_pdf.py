@@ -23,24 +23,27 @@ p, li { orphans: 3; widows: 3; overflow-wrap: anywhere; }
 
 def inline(text):
     text = html.escape(text)
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", r'<a href="\2">\1</a>', text)
+    return re.sub(r'(?<![">])(https?://[^\s<]+[^\s<.,;)])', r'<a href="\1">\1</a>', text)
 
 
 def to_html(markdown):
-    out, para, in_list, in_speech = [], [], False, False
+    out, para, in_speech, open_list = [], [], False, None
 
     def flush():
-        nonlocal in_list
+        nonlocal open_list
         if para:
             out.append(f"<p>{inline(' '.join(para))}</p>")
             para.clear()
-        if in_list:
-            out.append("</ul>")
-            in_list = False
+        if open_list:
+            out.append(f"</{open_list}>")
+            open_list = None
 
     for line in markdown.splitlines():
         line = line.strip()
         heading = re.match(r"(#{1,3}) (.+)", line)
+        item = re.match(r"(?:([-*])|[0-9]+\.) (.+)", line)
         if heading:
             flush()
             level, title = len(heading[1]), heading[2]
@@ -51,16 +54,17 @@ def to_html(markdown):
             if level == 2 and title.lower() in ("speech", "বক্তৃতা"):
                 out.append('<div class="speech">')
                 in_speech = True
-        elif line.startswith(("- ", "* ")):
-            if not in_list:
+        elif item:
+            tag = "ul" if item[1] else "ol"
+            if open_list != tag:
                 flush()
-                out.append("<ul>")
-                in_list = True
-            out.append(f"<li>{inline(line[2:])}</li>")
+                out.append(f"<{tag}>")
+                open_list = tag
+            out.append(f"<li>{inline(item[2])}</li>")
         elif not line:
             flush()
         else:
-            if in_list:
+            if open_list:
                 flush()
             para.append(line)
     flush()

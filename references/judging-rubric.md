@@ -17,7 +17,7 @@ Never raise a score because of how many rounds have passed. Every score below 9 
 Write only this JSON:
 
 ```json
-{"judge": "evidence", "score": 7.5, "critical": [], "strengths": ["..."], "fixes": ["..."]}
+{"judge": "evidence", "speech_sha": "copy from the packet", "score": 7.5, "critical": [], "strengths": ["..."], "fixes": ["..."]}
 ```
 
 `judge` is one of: policy, argument, evidence, oratory, procedure.

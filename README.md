@@ -31,7 +31,7 @@ git clone https://github.com/istiack-29/mun-speech-architect ~/.claude/skills/mu
 # optional: register the agents
 mkdir -p ~/.claude/agents && cp ~/.claude/skills/mun-speech-architect/agents/*.md ~/.claude/agents/
 # for PDF output
-pip install weasyprint
+pip install weasyprint   # Bangla also needs a font such as Noto Sans Bengali
 ```
 
 ## Try

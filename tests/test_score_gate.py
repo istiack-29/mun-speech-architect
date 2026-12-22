@@ -4,7 +4,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 from build_pdf import to_html
-from score_gate import WEIGHTS, gate
+from score_gate import WEIGHTS, gate, should_stop
 
 
 def reports(score=9, **override):
@@ -34,6 +34,20 @@ class GateTest(unittest.TestCase):
 
     def test_pdf_html_is_escaped(self):
         self.assertIn("&lt;script&gt;", to_html("<script>"))
+
+    def test_stale_scores_are_rejected(self):
+        with self.assertRaises(ValueError):
+            gate(reports(), sha="abc")
+
+    def test_stops_at_limit_or_stall(self):
+        self.assertTrue(should_stop([5, 6, 7, 8, 8.5]))
+        self.assertTrue(should_stop([8, 8, 7.9]))
+        self.assertFalse(should_stop([7, 8, 8.5]))
+
+    def test_pdf_links_and_numbers(self):
+        page = to_html("1. [UN](https://un.org/a)\n2. https://un.org/b.")
+        self.assertIn("<ol>", page)
+        self.assertEqual(page.count("<a href="), 2)
 
 
 if __name__ == "__main__":
