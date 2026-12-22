@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Turn a speech in simple Markdown into a print-ready A4 PDF (English or Bangla).
+"""Turn a speech in simple Markdown into a print-ready A4 PDF (English).
 
 Usage: python build_pdf.py final.md -o speech.pdf
-Needs: pip install weasyprint, plus a Bangla font such as Noto Sans Bengali.
+Needs: pip install weasyprint
 """
 import argparse
 import html
@@ -12,7 +12,7 @@ import re
 CSS = """
 @page { size: A4; margin: 22mm 20mm;
         @bottom-center { content: counter(page) " / " counter(pages); font-size: 9pt; color: #666; } }
-body { font-family: "Noto Serif", "Noto Serif Bengali", "Noto Sans Bengali", serif;
+body { font-family: "Noto Serif", Georgia, serif;
        font-size: 12pt; line-height: 1.6; color: #1a1a1a; }
 h1 { font-size: 20pt; color: #0b3d6e; border-bottom: 2pt solid #0b3d6e; padding-bottom: 4pt; }
 h2 { font-size: 13pt; color: #0b3d6e; margin-top: 18pt; break-after: avoid; }
@@ -51,7 +51,7 @@ def to_html(markdown):
                 out.append("</div>")
                 in_speech = False
             out.append(f"<h{level}>{inline(title)}</h{level}>")
-            if level == 2 and title.lower() in ("speech", "বক্তৃতা"):
+            if level == 2 and title.lower() == "speech":
                 out.append('<div class="speech">')
                 in_speech = True
         elif item:

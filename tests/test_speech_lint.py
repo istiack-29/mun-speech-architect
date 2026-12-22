@@ -12,8 +12,8 @@ class LintTest(unittest.TestCase):
         report = analyse("In today\u2019s interconnected world, we must delve deeper.")
         self.assertEqual(len(report["warnings"]), 2)
 
-    def test_flags_bangla_stock_phrase(self):
-        self.assertTrue(analyse("বর্তমান বিশ্বে শরণার্থী সংকট বড় সমস্যা।")["warnings"])
+    def test_flags_formal_filler(self):
+        self.assertEqual(len(analyse("This underscores a paramount duty.")["warnings"]), 2)
 
     def test_flags_over_time(self):
         self.assertIn("over time", analyse("word " * 20 + ".", seconds=5)["warnings"][0])

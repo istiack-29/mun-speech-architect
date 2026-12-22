@@ -20,12 +20,6 @@ Read this for every speech, rewrite or polish. A speech sounds human because it 
 | Equal-length sentences | Mix a long one with a very short one |
 | Praise for every side, no position | Take the country's side |
 
-## Bangla speeches
-Write in spoken, standard Bangla, not translated English.
-- Avoid: "বর্তমান বিশ্বে", "পরিশেষে বলা যায়", "এটি অনস্বীকার্য যে", "শুধু ... নয়, বরং".
-- Prefer active verbs over "প্রদান করা হয়ে থাকে".
-- Keep committee terms delegates actually say in English (GSL, resolution, clause).
-
 ## Sound like this delegate
 Ask for, or use, a sample of their own speaking. Match sentence length, formality and favourite turns. Do not fake their mistakes or their experiences.
 

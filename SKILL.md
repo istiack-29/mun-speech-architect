@@ -1,6 +1,6 @@
 ---
 name: mun-speech-architect
-description: Model United Nations research, diplomatic strategy, speechwriting, debate preparation and oratory coaching for any format, committee, country and agenda. Use it whenever someone mentions MUN, Model UN, a delegation, GSL, moderated or unmoderated caucus, POIs, position papers, working papers, draft resolutions, bloc strategy or crisis committees, or asks to write, polish, time or judge a delegate's speech, even without saying "MUN speech".
+description: Model United Nations research, diplomatic strategy, speechwriting, debate preparation and oratory coaching in English for any format, committee, country and agenda. Use it whenever someone mentions MUN, Model UN, a delegation, GSL, moderated or unmoderated caucus, POIs, position papers, working papers, draft resolutions, bloc strategy or crisis committees, or asks to write, polish, time or judge a delegate's speech, even without saying "MUN speech".
 ---
 
 # MUN Speech Architect
@@ -24,25 +24,25 @@ Do what was asked: a speech request gets a speech, a research request gets resea
 Useful optional briefing: conference, handbook, previous speeches, debate so far, countries present, allies and opponents, bloc, strategy, must-include or avoid points, preferred style, opening or ongoing session.
 
 ## Agent team (full speech requests)
-Use for a full, competition-grade speech. Quick drafts, POIs and single questions skip it. Confirm country, committee, agenda, type and duration first. Then write `run/brief.md` with those, plus language, mode, delegate notes or speaking sample, and `skill_dir:` (the full path of this folder). Subagents see nothing else from the chat. Start each new speech with an empty `run/`.
+Use for a full, competition-grade speech. Quick drafts, POIs and single questions skip it. Confirm country, committee, agenda, type and duration first. Then write `run/brief.md` with those, plus mode, delegate notes or speaking sample, and `skill_dir:` (the full path of this folder). Subagents see nothing else from the chat. Start each new speech with an empty `run/`.
 
 1. `agents/mun-analyst.md`: deep analysis.
 2. `agents/mun-researcher.md` and `agents/mun-data.md`: run in parallel.
-3. `agents/mun-writer.md`, then `agents/mun-humanizer.md`.
+3. `agents/mun-writer.md`, then `agents/mun-redteam.md`, then the writer repairs what it found, then `agents/mun-humanizer.md`.
 4. `agents/mun-herald.md`: builds the judge packet.
 5. The five `agents/mun-judge-*.md`: run in parallel, each in a fresh context. They start from reject.
 6. `python scripts/score_gate.py run/round-R --speech run/speech.md`. Exit 0 pass, 1 revise, 3 stop, 2 bad input.
 7. If it fails: writer fixes the open objections (researcher and data agents fill evidence gaps), humanizer runs, `agents/mun-advocate.md` answers every objection, then repeat from step 4 with a new round number.
-8. When it passes: `agents/mun-pdf.md`.
+8. When it passes (or the loop stops): `agents/mun-coach.md`, then `agents/mun-pdf.md`.
 
 **Loop limit:** the script says stop after round 8, or when two rounds in a row do not beat the earlier best. Copy each judged speech to `run/round-R/speech.md`. On stop, deliver the best version, its real score and what still blocks 9/10. Never edit judge files, lower the bar or report a pass the script did not give.
 
 If subagents are available, start one per file with that file as its instructions. If not, play the roles one at a time and tell the user the judging is self-review, not independent.
 
 ## No AI tone (required)
-Before writing or polishing any speech, read `references/human-voice.md`, and for English also `references/humanizer-rules.md`. Draft from one plain-spoken argument and one concrete detail, then cut every sentence that would fit any other agenda. If code can run, check the draft with `python scripts/speech_lint.py draft.txt --seconds N` and fix what is real. Never promise that text will pass an AI detector.
+Before writing or polishing any speech, read `references/human-voice.md` and `references/speech-humanizer.md` (full rules in `references/humanizer-rules.md`). Draft from one plain-spoken argument and one concrete detail, then cut every sentence that would fit any other agenda. If code can run, check the draft with `python scripts/humanize.py draft.txt --seconds N` (add `--against original.txt` after an edit) and fix what is real. Never promise that text will pass an AI detector.
 
-Write in the delegate's language (English, Bangla or other). If they share a sample of their speaking, match it.
+All speeches and output are in English. If asked for another language, say this skill works in English only. If they share a sample of their speaking, match it.
 
 ## Voice: hybrid by default
 - **Diplomat:** respectful, precise, multilateral, strategically ambiguous where useful, mindful of sovereignty and international law.

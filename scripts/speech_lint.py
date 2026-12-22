@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a speech (English or Bangla) for timing, long sentences and stock phrasing.
+"""Check a speech (English) for timing, long sentences and stock phrasing.
 
 Usage: python speech_lint.py speech.txt --seconds 90 [--wpm 125]
 Lines starting with # or > are ignored. It flags habits, it does not detect AI.
@@ -14,7 +14,8 @@ STOCK = [
     r"\bpivotal\b", r"\bmultifaceted\b", r"\bbeacon of\b", r"\bfoster(?:s|ing)?\b",
     r"\bmoreover\b", r"\bfurthermore\b", r"\bin conclusion\b", r"\bit is important to note\b",
     r"\bnot (?:just|only|merely)\b[^.?!]{0,80}\bbut\b", r"\bnow more than ever\b",
-    r"বর্তমান বিশ্বে", r"পরিশেষে বলা যায়", r"অনস্বীকার্য", r"শুধু[^।?!]{0,80}নয়,? বরং",
+    r"\bunderscor(?:e|es|ed|ing)\b", r"\bparamount\b", r"\bholistic\b",
+    r"\bparadigm\b", r"\bat this critical juncture\b",
 ]
 
 
@@ -26,7 +27,7 @@ def clean(text):
 def analyse(text, seconds=None, wpm=125):
     body = clean(text)
     words = [w for w in body.split() if any(c.isalnum() for c in w)]
-    sentences = [s for s in re.split(r"(?:(?<=[.?!।])|(?<=[.?!।][\x22\u201d]))\s+|\n\s*\n", body) if s.split()]
+    sentences = [s for s in re.split(r"(?:(?<=[.?!])|(?<=[.?!][\x22\u201d]))\s+|\n\s*\n", body) if s.split()]
     lengths = [len(s.split()) for s in sentences]
     warnings = []
     duration = len(words) / wpm * 60
