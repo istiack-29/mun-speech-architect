@@ -26,7 +26,7 @@ def clean(text):
 def analyse(text, seconds=None, wpm=125):
     body = clean(text)
     words = [w for w in body.split() if any(c.isalnum() for c in w)]
-    sentences = [s for s in re.split(r"(?:(?<=[.?!।])|(?<=[.?!।]["”]))\s+|\n\s*\n", body) if s.split()]
+    sentences = [s for s in re.split(r"(?:(?<=[.?!।])|(?<=[.?!।][\x22\u201d]))\s+|\n\s*\n", body) if s.split()]
     lengths = [len(s.split()) for s in sentences]
     warnings = []
     duration = len(words) / wpm * 60
