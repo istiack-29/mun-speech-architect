@@ -30,17 +30,17 @@ Use for a full, competition-grade speech. Quick drafts, POIs and single question
 2. `agents/mun-researcher.md` and `agents/mun-data.md`: run in parallel.
 3. `agents/mun-writer.md`, then `agents/mun-humanizer.md`.
 4. `agents/mun-herald.md`: builds the judge packet.
-5. The five `agents/mun-judge-*.md`: run in parallel, each in a fresh context.
+5. The five `agents/mun-judge-*.md`: run in parallel, each in a fresh context. They start from reject.
 6. `python scripts/score_gate.py run/round-R --speech run/speech.md`. Exit 0 pass, 1 revise, 3 stop, 2 bad input.
-7. If it fails: writer revises from the fixes, then repeat from step 3's humanizer with a new round number.
+7. If it fails: writer fixes the open objections (researcher and data agents fill evidence gaps), humanizer runs, `agents/mun-advocate.md` answers every objection, then repeat from step 4 with a new round number.
 8. When it passes: `agents/mun-pdf.md`.
 
-**Loop limit:** the script says stop after round 5, or when two rounds in a row do not beat the earlier best. Copy each judged speech to `run/round-R/speech.md`. On stop, deliver the best version, its real score and what still blocks 9/10. Never edit judge files, lower the bar or report a pass the script did not give.
+**Loop limit:** the script says stop after round 8, or when two rounds in a row do not beat the earlier best. Copy each judged speech to `run/round-R/speech.md`. On stop, deliver the best version, its real score and what still blocks 9/10. Never edit judge files, lower the bar or report a pass the script did not give.
 
 If subagents are available, start one per file with that file as its instructions. If not, play the roles one at a time and tell the user the judging is self-review, not independent.
 
 ## No AI tone (required)
-Before writing or polishing any speech, read `references/human-voice.md`, and for English also `vendor/humanizer/humanizer.md`. Draft from one plain-spoken argument and one concrete detail, then cut every sentence that would fit any other agenda. If code can run, check the draft with `python scripts/speech_lint.py draft.txt --seconds N` and fix what is real. Never promise that text will pass an AI detector.
+Before writing or polishing any speech, read `references/human-voice.md`, and for English also `references/humanizer-rules.md`. Draft from one plain-spoken argument and one concrete detail, then cut every sentence that would fit any other agenda. If code can run, check the draft with `python scripts/speech_lint.py draft.txt --seconds N` and fix what is real. Never promise that text will pass an AI detector.
 
 Write in the delegate's language (English, Bangla or other). If they share a sample of their speaking, match it.
 

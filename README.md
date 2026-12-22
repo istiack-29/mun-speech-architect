@@ -1,54 +1,89 @@
+<div align="center">
+
 # 🎤 MUN Speech Architect
 
-**A Claude skill that helps you research, write and defend MUN speeches that sound like a delegate, not a chatbot.**
+**Research it. Write it. Cross-examine it. Then deliver it.**
 
-বাংলা ও English, দুই ভাষাতেই স্পিচ। GSL থেকে crisis committee পর্যন্ত।
+A multi-agent Model United Nations speech workshop, in English and বাংলা.
 
-## Before and after
-> ❌ "In today's interconnected world, the refugee crisis is not just a challenge but a testament to our shared humanity."
+![tests](https://github.com/istiack-29/mun-speech-architect/actions/workflows/test.yml/badge.svg)
 
-> ✅ "Who pays for protection when a crisis outlasts the world's attention? Too often, the country next door."
+[Quick start](#quick-start) · [How it works](#how-it-works) · [The pass rule](#the-pass-rule) · [Limits](#limits)
 
-## Agent team
-Analyst → Researcher + Data → Writer → Humanizer → Herald → 5 Judges → PDF
+</div>
 
-A speech passes only when the weighted score is **9/10 or more**, no judge is below 8 and there is no critical issue. `scripts/score_gate.py` decides. After 5 rounds it stops and tells you what is missing. Scores are AI coaching judgments, not a promise of an award.
+---
 
-A full run uses many agents, so it takes longer and costs more than a quick draft.
+## Why
+A speech can sound impressive and still collapse at the first POI. Here the draft has to survive five judges who start from **reject**.
 
-## What you get
-- Speeches for every slot: opening, GSL, caucus, rebuttal, closing, crisis
-- A human-voice guide plus `speech_lint.py` for timing and stock phrasing
-- Country research rules that forbid invented statistics and resolutions
-- POIs, attack-and-answer prep, bloc strategy, resolution drafting
+## Features
+| | |
+|---|---|
+| 🧠 **Analysis** | Country interests, committee mandate, the strongest attack on you |
+| 🔎 **Research** | Sourced policy, law and UN action |
+| 📊 **Statistics** | Tiered sources, computed trends, automatic completeness checks |
+| ✍️ **Human voice** | Built-in rules against AI-sounding writing |
+| ⚖️ **Hostile judging** | Line-by-line objections, answered with fixes or proof |
+| 📄 **PDF** | Print-ready speech, delivery notes, POIs and sources |
 
-## Install
-**Claude app:** download this repo as a ZIP and upload it where you manage skills.
+## How it works
+```mermaid
+flowchart LR
+  B[Brief] --> A[Analyst] --> R[Researcher]
+  A --> D[Statistician]
+  R --> W[Writer]
+  D --> W
+  W --> H[Humanizer] --> E[Herald] --> J[5 Judges]
+  J --> G{Gate}
+  G -- revise --> W2[Writer and Advocate] --> H
+  G -- pass --> P[PDF]
+  G -- stop --> S[Honest report]
+```
 
-**Claude Code:**
+## The pass rule
+All of these, checked by `scripts/score_gate.py`:
+- Weighted score of **9.0 or more**: policy 30, argument 25, evidence 20, oratory 15, procedure 10
+- No judge below **8**
+- **No critical issue and no open objection**
+- Every judge scored the exact current text
+
+It stops after 8 rounds, or after two rounds without progress, and reports what is still wrong.
+
+## Quick start
 ```bash
 git clone https://github.com/istiack-29/mun-speech-architect ~/.claude/skills/mun-speech-architect
-# optional: register the agents
-mkdir -p ~/.claude/agents && cp ~/.claude/skills/mun-speech-architect/agents/*.md ~/.claude/agents/
-# for PDF output
-pip install weasyprint   # Bangla also needs a font such as Noto Sans Bengali
+mkdir -p ~/.claude/agents
+cp ~/.claude/skills/mun-speech-architect/agents/*.md ~/.claude/agents/
+pip install weasyprint
+```
+Bangla PDFs also need a font such as Noto Sans Bengali. In the Claude app, upload the repo ZIP as a skill.
+
+Then ask:
+```
+/gsl Bangladesh, UNHRC, refugee protection, 90 seconds, full team
+বাংলাদেশ, climate finance, ৬০ সেকেন্ডের স্পিচ, পুরো টিম দিয়ে
 ```
 
-## Try
-```
-/gsl Bangladesh, UNHRC, refugee protection, 90 seconds
-বাংলায় ৬০ সেকেন্ডের moderated caucus স্পিচ দাও, বাংলাদেশ, climate finance
-/evaluate (paste your speech)
-```
+## Project layout
+| Path | Contents |
+|---|---|
+| `SKILL.md` | The orchestrator |
+| `agents/` | One file per team member |
+| `references/` | MUN formats, law, research, statistics, voice and judging |
+| `scripts/` | Score gate, statistics check, speech lint, PDF builder |
+| `examples/` | Speech shapes |
+| `tests/` | `python -m unittest discover -s tests` |
 
-## Check a draft
-```bash
-python scripts/speech_lint.py speech.txt --seconds 90
-```
-It flags habits. It is not an AI detector, and it cannot judge your argument.
+## Limits
+- Scores are AI coaching judgments, not a promise of an award.
+- Scripts check structure and arithmetic. You must still open the sources.
+- Separate, independent agents need a tool with subagents, such as Claude Code. Otherwise one model plays each role.
+- A full run costs more time and usage than a quick draft.
+- No tool can promise that text passes an AI detector.
 
-## Contribute
-Open an issue with a format, committee or phrase we missed. If this helped you in committee, a ⭐ helps other delegates find it.
+## Contributing
+Open an issue with a committee, format or failure you found. ⭐ the repo if it helped you in committee.
 
-## Credits
-Humanizing rules: [blader/humanizer](https://github.com/blader/humanizer) by Siqi Chen, MIT License (see `vendor/humanizer/`).
+## Acknowledgements
+The writing-voice rules are adapted from [Humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT). See [notices](THIRD_PARTY_NOTICES.md).

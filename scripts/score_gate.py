@@ -5,7 +5,7 @@ Usage: python score_gate.py run/round-1 --speech run/speech.md
        python score_gate.py --hash run/speech.md
 
 Pass: all five judges present, weighted score 9.0 or more, no judge below 8,
-and no critical issue. With --speech, every judge must have scored that exact text.
+no critical issue and no open objection. With --speech, every judge must have scored that exact text.
 Exit code 0 pass, 1 revise, 2 bad input, 3 stop (round limit or no progress).
 """
 import argparse
@@ -35,6 +35,15 @@ def gate(reports, sha=None):
             raise ValueError(f"{name} must give a 'critical' list")
         if sha and report.get("speech_sha") != sha:
             raise ValueError(f"{name} did not score the current speech")
+        objections = report.get("objections")
+        if not isinstance(objections, list):
+            raise ValueError(f"{name} must give an 'objections' list")
+        for item in objections:
+            status = item.get("status")
+            if status not in ("open", "resolved", "withdrawn"):
+                raise ValueError(f"{name} has a bad objection status: {status!r}")
+            if status == "open":
+                problems.append(f"{name} open {item.get('id')}: {item.get('issue')}")
         total += score * weight
         if score < 8:
             problems.append(f"{name} scored {score}, below 8")
@@ -45,7 +54,7 @@ def gate(reports, sha=None):
     return {"overall": round(overall, 2), "passed": not problems, "problems": problems}
 
 
-def should_stop(history, limit=5):
+def should_stop(history, limit=8):
     """history: overall scores, oldest first."""
     stalled = len(history) >= 3 and max(history[-2:]) <= max(history[:-2])
     return len(history) >= limit or stalled
