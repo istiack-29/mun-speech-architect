@@ -31,6 +31,19 @@ A speech can sound brilliant and still collapse at the first Point of Informatio
 | Praises itself | Hostile judges with line-by-line objections |
 | Ends at the text | POI card, fallback version, delivery script and PDF |
 
+## 🌍 Use it anywhere
+
+| Platform | How | What you get |
+|---|---|---|
+| Claude Code | `python install.py claude` | Skill, subagents and scripts |
+| Codex | `python install.py codex` | Skill in `~/.agents/skills` |
+| Cursor | `python install.py cursor` | Skill in `~/.agents/skills` |
+| claude.ai | Upload the release zip as a skill | Skill; scripts need code execution |
+| Other coding agents | Open this folder; they read [`AGENTS.md`](AGENTS.md) | Depends on the tool |
+| ChatGPT, Gemini or any chat | Paste [`PROMPT.md`](PROMPT.md) | A lighter version: no scripts, self-review only |
+
+Add `--project` to install into the current folder. Features depend on whether the tool can browse, run Python and start subagents.
+
 ## 🚀 Quick start
 
 **Claude Code** (recommended: agents run as independent subagents)
