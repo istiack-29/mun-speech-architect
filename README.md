@@ -1,6 +1,9 @@
 <div align="center">
 
-# 🎤 MUN Speech Architect
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+  <img src="assets/banner-light.png" alt="MUN Speech Architect" width="760">
+</picture>
 
 ### Research it. Write it. Attack it. Judge it. Deliver it.
 
@@ -147,6 +150,9 @@ tests/          unit tests for the scripts
 
 ## 🤝 Contributing
 Open an issue with the committee, format or failure you found. Run the tests before a pull request.
+
+## 🎨 Brand assets
+Transparent PNG and SVG files are in [`assets/`](assets): a banner and logo for light and dark backgrounds, plus a square icon.
 
 ## 📜 License and credits
 [MIT](LICENSE). Writing-voice rules are adapted from [Humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT); see [notices](THIRD_PARTY_NOTICES.md).
