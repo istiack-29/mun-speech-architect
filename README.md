@@ -167,5 +167,10 @@ Open an issue with the committee, format or failure you found. Run the tests bef
 ## 🎨 Brand assets
 Transparent PNG and SVG files are in [`assets/`](assets): a banner and logo for light and dark backgrounds, plus a square icon.
 
+## 📈 Stars and views
+![Views](https://komarev.com/ghpvc/?username=istiack-29-mun-speech-architect&label=views&color=0E2A47)
+
+![Star history](assets/stars.svg)
+
 ## 📜 License and credits
 [MIT](LICENSE). Writing-voice rules are adapted from [Humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT); see [notices](THIRD_PARTY_NOTICES.md).
